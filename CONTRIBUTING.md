@@ -38,6 +38,10 @@ both plugins in the same environment. The official plugin enables custom
 integrations by default. Pytest disables the standalone respx plugin so Home
 Assistant can initialize its httpx alias before HTTP mocks are imported.
 
+The plugin's `bluetooth` extra in [requirements-test.txt](requirements-test.txt) is
+required even though this integration does not use Bluetooth: the plugin always
+patches `habluetooth`, and the extra pins the release it was built against.
+
 For the latest stable target, replace both version pins with the current stable
 Home Assistant version. CI resolves that version automatically and pins both
 packages so dependency resolution cannot inadvertently select a beta.
@@ -75,7 +79,8 @@ Jobs have timeouts and read-only permissions, except the release job on `main`
 and version-tag pushes.
 New pushes cancel superseded pull-request runs. Actions are pinned to commit
 SHAs; [Dependabot](.github/dependabot.yml) proposes weekly action and development
-dependency updates.
+dependency updates. It ignores `pytest-homeassistant`, whose floor is raised by
+hand together with the minimum supported version.
 
 ## Repository settings
 
