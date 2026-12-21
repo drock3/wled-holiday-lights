@@ -11,6 +11,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    ignore:
+      # This floor tracks the minimum Home Assistant version in hacs.json, which CI
+      # pins exactly; raising it alone makes the minimum-version install unsolvable.
+      - dependency-name: pytest-homeassistant
     groups:
       development:
         patterns: ["*"]
